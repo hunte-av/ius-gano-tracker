@@ -707,10 +707,28 @@
       }
     }
     const at = data.courses.find((c) => c.id === 'ataturk');
-    if (at && at.includeInGpa === false && !data._migratedAtaturkRestore) {
-      at.includeInGpa = true;
-      data._migratedAtaturkRestore = true;
-      changed = true;
+    if (at) {
+      if (at.includeInGpa === false && !data._migratedAtaturkRestore) {
+        at.includeInGpa = true;
+        data._migratedAtaturkRestore = true;
+        changed = true;
+      }
+      if (!Array.isArray(at.components) || at.components.length === 0) {
+        at.components = [
+          { id: 'at-midterm', name: 'Midterm', group: 'Sınav', weight: 40, score: null },
+          { id: 'at-final',   name: 'Final',   group: 'Sınav', weight: 60, score: null }
+        ];
+        changed = true;
+      } else {
+        if (!at.components.some((c) => c.id === 'at-midterm')) {
+          at.components.unshift({ id: 'at-midterm', name: 'Midterm', group: 'Sınav', weight: 40, score: null });
+          changed = true;
+        }
+        if (!at.components.some((c) => c.id === 'at-final')) {
+          at.components.push({ id: 'at-final', name: 'Final', group: 'Sınav', weight: 60, score: null });
+          changed = true;
+        }
+      }
     }
     return changed;
   }
