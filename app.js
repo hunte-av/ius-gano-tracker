@@ -662,8 +662,35 @@
     });
   }
 
+  function migrateCourses(data) {
+    if (!data || !Array.isArray(data.courses)) return false;
+    let changed = false;
+    const cs = data.courses.find((c) => c.id === 'programciliga-giris');
+    if (cs && Array.isArray(cs.components)) {
+      const tuts = cs.components.filter((comp) => /^cs-tut-\d+$/.test(comp.id));
+      if (tuts.length > 0) {
+        const entered = tuts.filter((t) => t.score !== null && t.score !== '' && Number.isFinite(Number(t.score)));
+        const avgScore = entered.length > 0
+          ? round(entered.reduce((sum, t) => sum + Number(t.score), 0) / entered.length, 2)
+          : null;
+        const firstIdx = cs.components.findIndex((comp) => /^cs-tut-\d+$/.test(comp.id));
+        const filtered = cs.components.filter((comp) => !/^cs-tut-\d+$/.test(comp.id));
+        filtered.splice(Math.max(0, firstIdx), 0, {
+          id: 'cs-tutorial',
+          name: 'Tutorial Assignment',
+          group: 'Tutorial',
+          weight: 15,
+          score: avgScore
+        });
+        cs.components = filtered;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   async function init() {
-    const res = await fetch('data/courses.json');
+    const res = await fetch(`data/courses.json?t=${Date.now()}`, { cache: 'no-store' });
     defaultData = await res.json();
 
     try {
@@ -671,6 +698,10 @@
       state = saved ? JSON.parse(saved) : clone(defaultData);
     } catch {
       state = clone(defaultData);
+    }
+
+    if (migrateCourses(state)) {
+      saveState();
     }
 
     renderScaleTable();
