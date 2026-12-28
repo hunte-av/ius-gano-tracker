@@ -86,14 +86,7 @@
         { "id": "cs-midterm",  "name": "Midterm Exam",                  "group": "Sınav",    "weight": 25,    "score": null },
         { "id": "cs-quiz-1",   "name": "Quiz 1",                        "group": "Quiz",     "weight": 10,    "score": null },
         { "id": "cs-quiz-2",   "name": "Quiz 2",                        "group": "Quiz",     "weight": 10,    "score": null },
-        { "id": "cs-tut-1",    "name": "Tutorial 1",                    "group": "Tutorial", "weight": 1.875, "score": null },
-        { "id": "cs-tut-2",    "name": "Tutorial 2",                    "group": "Tutorial", "weight": 1.875, "score": null },
-        { "id": "cs-tut-3",    "name": "Tutorial 3",                    "group": "Tutorial", "weight": 1.875, "score": null },
-        { "id": "cs-tut-4",    "name": "Tutorial 4",                    "group": "Tutorial", "weight": 1.875, "score": null },
-        { "id": "cs-tut-5",    "name": "Tutorial 5",                    "group": "Tutorial", "weight": 1.875, "score": null },
-        { "id": "cs-tut-6",    "name": "Tutorial 6",                    "group": "Tutorial", "weight": 1.875, "score": null },
-        { "id": "cs-tut-7",    "name": "Tutorial 7",                    "group": "Tutorial", "weight": 1.875, "score": null },
-        { "id": "cs-tut-8",    "name": "Tutorial 8",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-tutorial", "name": "Tutorial Assignment",           "group": "Tutorial", "weight": 15,    "score": null },
         { "id": "cs-netacad",  "name": "C++ Essentials 1 (NetAcad)",    "group": "Sertifika","weight": 5,     "score": null }
       ]
     },

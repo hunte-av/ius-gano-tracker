@@ -25,7 +25,7 @@ Sıfır bağımlılıkla çalışır; doğrudan GitHub Pages üzerinde yayınlan
 | Fizik | 6 | Midterm `%35`, Lab `%20`, Ödev `%10`, Final `%35` |
 | Matematik | 6 | Quiz 1 `%10`, Quiz 2 `%10`, Midterm `%40`, Final `%40` |
 | ELIT | 6 | Sunum `%20`, Quiz 1 `%10`, Quiz 2 `%10`, Midterm `%30`, Final `%30` |
-| Programcılığa Giriş | 6 | Final Exam `%35`, Midterm Exam `%25`, Quizzes (x2) `%20`, Tutorial Assignment (x8) `%15`, C++ Essentials 1 – NetAcad `%5` |
+| Programcılığa Giriş | 6 | Final Exam `%35`, Midterm Exam `%25`, Quizzes (x2) `%20`, Tutorial Assignment `%15`, C++ Essentials 1 – NetAcad `%5` |
 | Mühendisliğe Giriş | 3 | Final Exam `%40`, Mid-Term Exam `%30`, Project `%30` |
 
 ## IUS & B&H Not Skalası
