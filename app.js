@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'ius-gano-tracker:v1';
+  const SYNC_KEY = 'ius-gano-tracker:sync';
   const TARGET_GRADES = [
     { label: 'A',  min: 95 },
     { label: 'A-', min: 85 },
@@ -326,6 +327,11 @@
 
             <div class="target-sim">${renderTargets(stats)}</div>
 
+            <div class="course-notes">
+              <label for="notes-${course.id}">Ders Notları</label>
+              <textarea id="notes-${course.id}" data-action="notes" data-course="${course.id}" placeholder="Sınav tarihleri, konular veya hatırlatmalar...">${escapeHtml(course.notes || '')}</textarea>
+            </div>
+
             <div class="course-foot">
               <span class="mono" style="font-size:0.74rem;color:var(--text-3)">
                 ${course.components.length} bileşen
@@ -426,6 +432,13 @@
     els.coursesContainer.addEventListener('input', (e) => {
       const input = e.target;
       const action = input.dataset.action;
+      if (action === 'notes') {
+        const course = findCourse(input.dataset.course);
+        if (!course) return;
+        course.notes = input.value;
+        saveState();
+        return;
+      }
       if (action !== 'score' && action !== 'weight') return;
       const row = input.closest('.comp-row');
       const course = findCourse(row.dataset.course);
@@ -501,6 +514,66 @@
     // Modals
     document.getElementById('toggleScaleBtn').addEventListener('click', () => {
       document.getElementById('scaleModal').hidden = false;
+    });
+    document.getElementById('githubSyncBtn').addEventListener('click', () => {
+      try {
+        const savedSync = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}');
+        if (savedSync.repo) document.getElementById('syncRepo').value = savedSync.repo;
+        if (savedSync.token) document.getElementById('syncToken').value = savedSync.token;
+      } catch { /* ignore */ }
+      document.getElementById('syncModal').hidden = false;
+    });
+    document.getElementById('clearTokenBtn').addEventListener('click', () => {
+      localStorage.removeItem(SYNC_KEY);
+      document.getElementById('syncToken').value = '';
+      showToast("Token tarayıcıdan silindi");
+    });
+    document.getElementById('syncForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const repo = document.getElementById('syncRepo').value.trim();
+      const token = document.getElementById('syncToken').value.trim();
+      const submitBtn = document.getElementById('syncSubmitBtn');
+      if (!repo || !token) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Kaydediliyor...';
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/data/courses.json`;
+        const headers = {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json'
+        };
+        const getRes = await fetch(apiUrl, { headers });
+        if (!getRes.ok) throw new Error(`Dosya okunamadı (${getRes.status})`);
+        const fileMeta = await getRes.json();
+
+        const jsonText = JSON.stringify(state, null, 2) + '\n';
+        const bytes = new TextEncoder().encode(jsonText);
+        let binary = '';
+        for (const b of bytes) binary += String.fromCharCode(b);
+        const content = btoa(binary);
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: `chore: update grades and notes (${new Date().toISOString().slice(0, 10)})`,
+            content,
+            sha: fileMeta.sha
+          })
+        });
+        if (!putRes.ok) throw new Error(`Commit başarısız (${putRes.status})`);
+
+        localStorage.setItem(SYNC_KEY, JSON.stringify({ repo, token }));
+        document.getElementById('syncModal').hidden = true;
+        els.saveStatus.textContent = 'GitHub ile senkronize edildi';
+        showToast("GitHub'a kaydedildi!");
+      } catch (err) {
+        alert(`GitHub kaydı başarısız: ${err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Şimdi Commit Et';
+      }
     });
     document.getElementById('addCourseBtn').addEventListener('click', () => {
       document.getElementById('courseModal').hidden = false;

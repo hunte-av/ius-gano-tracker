@@ -598,6 +598,41 @@ html, body {
 .target-pill.hard { border-color: rgba(251, 191, 36, 0.3); }
 .target-pill.impossible { opacity: 0.5; text-decoration: line-through; }
 
+/* Course personal notes */
+.course-notes {
+  margin: 0 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.course-notes label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.course-notes textarea {
+  width: 100%;
+  min-height: 58px;
+  resize: vertical;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(7, 10, 18, 0.52);
+  color: var(--text-1);
+  font-family: inherit;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.course-notes textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+}
+.course-notes textarea::placeholder { color: var(--text-3); }
+
 /* Card footer */
 .course-foot {
   margin-top: auto;
