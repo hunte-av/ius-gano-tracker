@@ -1,5 +1,7 @@
 # IUS GANO Tracker
 
+> **Canlı Web Sitesi:** https://hunte-av.github.io/ius-gano-tracker/
+
 International University of Sarajevo (**IUS**) ve Bosna-Hersek (**B&H**) not skalalarına göre ders, alt değerlendirme kalemi, ağırlık, hedef not ve GANO takip uygulaması.
 
 Sıfır bağımlılıkla çalışır; doğrudan GitHub Pages üzerinde yayınlanabilir.
