@@ -19,7 +19,7 @@
       "credits": 3,
       "category": "Ortak",
       "color": "#f59e0b",
-      "includeInGpa": false,
+      "includeInGpa": true,
       "components": [
         { "id": "at-midterm", "name": "Midterm", "group": "Sınav", "weight": 40, "score": null },
         { "id": "at-final",   "name": "Final",   "group": "Sınav", "weight": 60, "score": null }

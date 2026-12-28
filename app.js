@@ -707,8 +707,9 @@
       }
     }
     const at = data.courses.find((c) => c.id === 'ataturk');
-    if (at && typeof at.includeInGpa === 'undefined') {
-      at.includeInGpa = false;
+    if (at && at.includeInGpa === false && !data._migratedAtaturkRestore) {
+      at.includeInGpa = true;
+      data._migratedAtaturkRestore = true;
       changed = true;
     }
     return changed;
