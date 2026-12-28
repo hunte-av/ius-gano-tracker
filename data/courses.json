@@ -1,0 +1,113 @@
+{
+  "semester": "2026–2027 Güz",
+  "institution": "International University of Sarajevo (IUS)",
+  "gradingScale": [
+    { "min": 95, "max": 100, "ius": "A",  "coeff": 4.0, "bhLetter": "A", "bhNum": 10 },
+    { "min": 85, "max": 94,  "ius": "A-", "coeff": 3.7, "bhLetter": "B", "bhNum": 9 },
+    { "min": 80, "max": 84,  "ius": "B+", "coeff": 3.3, "bhLetter": "C", "bhNum": 8 },
+    { "min": 75, "max": 79,  "ius": "B",  "coeff": 3.0, "bhLetter": "C", "bhNum": 8 },
+    { "min": 70, "max": 74,  "ius": "B-", "coeff": 2.7, "bhLetter": "D", "bhNum": 7 },
+    { "min": 65, "max": 69,  "ius": "C+", "coeff": 2.3, "bhLetter": "D", "bhNum": 7 },
+    { "min": 55, "max": 64,  "ius": "C",  "coeff": 2.0, "bhLetter": "E", "bhNum": 6 },
+    { "min": 45, "max": 54,  "ius": "E",  "coeff": 1.0, "bhLetter": "F", "bhNum": 5 },
+    { "min": 0,  "max": 44,  "ius": "F",  "coeff": 0.0, "bhLetter": "F", "bhNum": 5 }
+  ],
+  "courses": [
+    {
+      "id": "ataturk",
+      "name": "Atatürk ve İnkılapları",
+      "credits": 3,
+      "category": "Ortak",
+      "color": "#f59e0b",
+      "components": [
+        { "id": "at-midterm", "name": "Midterm", "group": "Sınav", "weight": 40, "score": null },
+        { "id": "at-final",   "name": "Final",   "group": "Sınav", "weight": 60, "score": null }
+      ]
+    },
+    {
+      "id": "turk-dili",
+      "name": "Türk Dili",
+      "credits": 3,
+      "category": "Ortak",
+      "color": "#ec4899",
+      "components": [
+        { "id": "td-midterm", "name": "Midterm", "group": "Sınav", "weight": 40, "score": null },
+        { "id": "td-final",   "name": "Final",   "group": "Sınav", "weight": 60, "score": null }
+      ]
+    },
+    {
+      "id": "fizik",
+      "name": "Fizik",
+      "credits": 6,
+      "category": "Temel Bilim",
+      "color": "#38bdf8",
+      "components": [
+        { "id": "ph-midterm",  "name": "Midterm", "group": "Sınav", "weight": 35, "score": null },
+        { "id": "ph-lab",      "name": "Lab",     "group": "Lab",   "weight": 20, "score": null },
+        { "id": "ph-homework", "name": "Ödev",    "group": "Ödev",  "weight": 10, "score": null },
+        { "id": "ph-final",    "name": "Final",   "group": "Sınav", "weight": 35, "score": null }
+      ]
+    },
+    {
+      "id": "matematik",
+      "name": "Matematik",
+      "credits": 6,
+      "category": "Temel Bilim",
+      "color": "#a78bfa",
+      "components": [
+        { "id": "ma-quiz-1",  "name": "Quiz 1",  "group": "Quiz",  "weight": 10, "score": null },
+        { "id": "ma-quiz-2",  "name": "Quiz 2",  "group": "Quiz",  "weight": 10, "score": null },
+        { "id": "ma-midterm", "name": "Midterm", "group": "Sınav", "weight": 40, "score": null },
+        { "id": "ma-final",   "name": "Final",   "group": "Sınav", "weight": 40, "score": null }
+      ]
+    },
+    {
+      "id": "elit",
+      "name": "ELIT",
+      "credits": 6,
+      "category": "Dil & Edebiyat",
+      "color": "#34d399",
+      "components": [
+        { "id": "el-presentation", "name": "Sunum",   "group": "Sunum", "weight": 20, "score": null },
+        { "id": "el-quiz-1",       "name": "Quiz 1",  "group": "Quiz",  "weight": 10, "score": null },
+        { "id": "el-quiz-2",       "name": "Quiz 2",  "group": "Quiz",  "weight": 10, "score": null },
+        { "id": "el-midterm",      "name": "Midterm", "group": "Sınav", "weight": 30, "score": null },
+        { "id": "el-final",        "name": "Final",   "group": "Sınav", "weight": 30, "score": null }
+      ]
+    },
+    {
+      "id": "programciliga-giris",
+      "name": "Programcılığa Giriş",
+      "credits": 6,
+      "category": "Mühendislik",
+      "color": "#60a5fa",
+      "components": [
+        { "id": "cs-final",    "name": "Final Exam",                    "group": "Sınav",    "weight": 35,    "score": null },
+        { "id": "cs-midterm",  "name": "Midterm Exam",                  "group": "Sınav",    "weight": 25,    "score": null },
+        { "id": "cs-quiz-1",   "name": "Quiz 1",                        "group": "Quiz",     "weight": 10,    "score": null },
+        { "id": "cs-quiz-2",   "name": "Quiz 2",                        "group": "Quiz",     "weight": 10,    "score": null },
+        { "id": "cs-tut-1",    "name": "Tutorial 1",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-tut-2",    "name": "Tutorial 2",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-tut-3",    "name": "Tutorial 3",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-tut-4",    "name": "Tutorial 4",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-tut-5",    "name": "Tutorial 5",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-tut-6",    "name": "Tutorial 6",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-tut-7",    "name": "Tutorial 7",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-tut-8",    "name": "Tutorial 8",                    "group": "Tutorial", "weight": 1.875, "score": null },
+        { "id": "cs-netacad",  "name": "C++ Essentials 1 (NetAcad)",    "group": "Sertifika","weight": 5,     "score": null }
+      ]
+    },
+    {
+      "id": "muhendislige-giris",
+      "name": "Mühendisliğe Giriş",
+      "credits": 3,
+      "category": "Mühendislik",
+      "color": "#fb7185",
+      "components": [
+        { "id": "en-final",   "name": "Final Exam",    "group": "Sınav", "weight": 40, "score": null },
+        { "id": "en-midterm", "name": "Mid-Term Exam", "group": "Sınav", "weight": 30, "score": null },
+        { "id": "en-project", "name": "Project",       "group": "Proje", "weight": 30, "score": null }
+      ]
+    }
+  ]
+}
