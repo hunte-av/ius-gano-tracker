@@ -123,16 +123,18 @@
     const results = state.courses.map((course) => {
       const stats = computeCourse(course, calcMode);
       const credits = Number(course.credits) || 0;
-      totalCredits += credits;
-
-      if (stats.grade) {
-        gradedCredits += credits;
-        iusWeightedSum += stats.grade.coeff * credits;
-        bhWeightedSum += stats.grade.bhNum * credits;
-        if (stats.grade.coeff >= 2.0) passedCredits += credits;
+      const included = course.includeInGpa !== false;
+      if (included) {
+        totalCredits += credits;
+        if (stats.grade) {
+          gradedCredits += credits;
+          iusWeightedSum += stats.grade.coeff * credits;
+          bhWeightedSum += stats.grade.bhNum * credits;
+          if (stats.grade.coeff >= 2.0) passedCredits += credits;
+        }
       }
 
-      return { course, stats };
+      return { course, stats, included };
     });
 
     return {
@@ -194,18 +196,21 @@
     }
 
     els.creditProgress.textContent = `${overall.gradedCredits} / ${overall.totalCredits}`;
-    els.courseCountSub.textContent = `${state.courses.length} aktif ders • ${overall.totalCredits} toplam ECTS`;
+    const excludedCount = overall.results.filter((r) => !r.included).length;
+    els.courseCountSub.textContent = excludedCount > 0
+      ? `${state.courses.length} ders (${excludedCount} GANO dışı) • ${overall.totalCredits} GANO ECTS`
+      : `${state.courses.length} aktif ders • ${overall.totalCredits} toplam ECTS`;
     els.modeHint.textContent =
       mode === 'projected'
         ? 'Girilen ağırlığa göre normalize edilir.'
         : 'Boş kalemler 0 sayılarak garanti puan gösterilir.';
 
     els.overviewBars.innerHTML = overall.results
-      .map(({ course, stats }) => {
+      .map(({ course, stats, included }) => {
         const pct = stats.effectiveScore !== null ? Math.min(100, Math.max(0, stats.effectiveScore)) : 0;
         const label = stats.grade ? stats.grade.ius : '—';
         return `
-          <div class="mini-bar" data-scroll="${course.id}">
+          <div class="mini-bar" data-scroll="${course.id}" style="${included ? '' : 'opacity:0.65'}">
             <div class="mini-bar-top">
               <span class="mini-bar-name">${escapeHtml(course.name)}</span>
               <span class="mono" style="color:${course.color}">${label}</span>
@@ -215,7 +220,7 @@
             </div>
             <div class="mini-meta mono">
               <span>${stats.effectiveScore !== null ? formatNum(stats.effectiveScore, 1) : '—'}</span>
-              <span>${course.credits} ECTS</span>
+              <span>${included ? `${course.credits} ECTS` : 'GANO Dışı'}</span>
             </div>
           </div>
         `;
@@ -250,10 +255,11 @@
 
   function renderCourses(overall) {
     els.coursesContainer.innerHTML = overall.results
-      .map(({ course, stats }) => {
+      .map(({ course, stats, included }) => {
         const weightOk = Math.abs(stats.totalWeight - 100) < 0.01;
         const pct = stats.totalWeight > 0 ? Math.min(100, (stats.enteredWeight / stats.totalWeight) * 100) : 0;
         const wideClass = course.components.length >= 8 ? 'expanded-wide' : '';
+        const excludedClass = included ? '' : 'gpa-excluded';
 
         const rows = course.components
           .map((comp) => {
@@ -287,7 +293,7 @@
           .join('');
 
         return `
-          <article class="course-card ${wideClass}" id="course-${course.id}">
+          <article class="course-card ${wideClass} ${excludedClass}" id="course-${course.id}">
             <div class="course-head">
               <div>
                 <div class="course-title-row">
@@ -299,6 +305,7 @@
                   <span class="tag">${escapeHtml(course.category || 'Ders')}</span>
                   <span class="tag ${weightOk ? '' : 'warn'}">Ağırlık: %${formatWeight(round(stats.totalWeight, 3))}</span>
                   <span class="tag">Girilen: %${formatWeight(round(stats.enteredWeight, 3))}</span>
+                  ${included ? '' : '<span class="tag excluded">GANO Dışı</span>'}
                 </div>
               </div>
               <div class="grade-badge-group">
@@ -333,9 +340,10 @@
             </div>
 
             <div class="course-foot">
-              <span class="mono" style="font-size:0.74rem;color:var(--text-3)">
-                ${course.components.length} bileşen
-              </span>
+              <label class="gpa-toggle" title="Bu dersi GANO ortalamasına dahil et">
+                <input type="checkbox" data-action="toggle-gpa" data-course="${course.id}" ${included ? 'checked' : ''} />
+                <span>GANO'ya dahil</span>
+              </label>
               <div class="foot-actions">
                 <button class="btn-xs" type="button" data-action="add-comp" data-course="${course.id}">+ Kalem Ekle</button>
                 <button class="btn-xs" type="button" data-action="clear-scores" data-course="${course.id}">Notları Temizle</button>
@@ -426,6 +434,18 @@
       if (!bar) return;
       const target = document.getElementById(`course-${bar.dataset.scroll}`);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Toggle GANO inclusion
+    els.coursesContainer.addEventListener('change', (e) => {
+      const input = e.target;
+      if (input.dataset.action !== 'toggle-gpa') return;
+      const course = findCourse(input.dataset.course);
+      if (!course) return;
+      course.includeInGpa = input.checked;
+      saveState();
+      renderAll(true);
+      showToast(input.checked ? `${course.name} GANO'ya dahil edildi` : `${course.name} GANO dışı bırakıldı`);
     });
 
     // Live input updates
@@ -685,6 +705,11 @@
         cs.components = filtered;
         changed = true;
       }
+    }
+    const at = data.courses.find((c) => c.id === 'ataturk');
+    if (at && typeof at.includeInGpa === 'undefined') {
+      at.includeInGpa = false;
+      changed = true;
     }
     return changed;
   }
