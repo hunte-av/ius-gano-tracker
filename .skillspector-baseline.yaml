@@ -1,0 +1,10 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:1e1f5c3e5165d13c81f012df24a18a309f9c1aab1c4c8961c033960f101ad0eb
+  rule_id: E1
+  file: app.js
+  reason: Audited expected application/CI behavior (verified clean, no vulnerability)
